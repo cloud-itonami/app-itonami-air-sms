@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-sms-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAirSms",
+  "ontologySha256": "74f1fc6174bbecd12e208e3c674d3aeae0c3a4d73d8f68db6bc7dc0532cab22b",
+  "ontologyMetadataSha256": "2f6f3d16f7bf371ee6b6b2dfb9fe735e0cea291f8ac50367ffd78810ec0b5760",
+  "sdkTreeSha256": "cfd725c186b127294d02d26e2da15c14e441dae880392c04ca735e2b96629397",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ccabc383fb00e09931ccae62a0869a3dfce9402f8b8074c15fa82a8ef4730be6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "29f6e7f315d31d483732c8c93ad8a1a7cddfe06ddcf3ebd6b6b6834b761876bf"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f8ebefac0969e2775dfdea2f31826f48b654de6eb0577d7a95beb75b44126732"
+    },
+    {
+      "path": "sdk/ontology/actions/acknowledgeSafetyBulletin.ts",
+      "sha256": "fd420453e37dc90d34792467cc3a4230a4a045cca570914f1cf6ff2582aca94c"
+    },
+    {
+      "path": "sdk/ontology/actions/assessHazardRisk.ts",
+      "sha256": "0c60e00f0564094e78bdcfa27e9fa9fffd28844a06e909a55d10371f27c76044"
+    },
+    {
+      "path": "sdk/ontology/actions/closeIosaFinding.ts",
+      "sha256": "09ceb2cf5efd9d6d794bf9c8ec5cc432e49bcef7c958d42831e1a0be1226c7e0"
+    },
+    {
+      "path": "sdk/ontology/actions/fileRegulatoryNotification.ts",
+      "sha256": "2958cbfdff81a12e4aa8532a343bbedbf0c74704779af8b4d288afc4068b699c"
+    },
+    {
+      "path": "sdk/ontology/actions/submitSafetyReport.ts",
+      "sha256": "1e29e6c2cc78658ecfc294af57881cab197cd12958fcddff90723b7f5282cb94"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c0bac69d6d8937414ebafa1688356f87713f218f37ec2411727b50a8c29de05f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "cfec8f95d9a8d7b1a4e7e0cb0c399d1a16a7d9ce267a6334daf7a6738513849f"
+    },
+    {
+      "path": "sdk/ontology/objects/HazardRegisterEntry.ts",
+      "sha256": "f2bb0eebf0dd739e003d6ecdf0fd93b63c288ce52aab64bb62bc3350ae85a109"
+    },
+    {
+      "path": "sdk/ontology/objects/IosaFinding.ts",
+      "sha256": "a9fc587c84b2e2278f679cd5a181bc4219733291dff9aee76eb43ded48d99e99"
+    },
+    {
+      "path": "sdk/ontology/objects/OccurrenceReport.ts",
+      "sha256": "26f5519f292e17a4e5c11776deb90420452a65d7213fd0bdf1f281fa86c5f0fd"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryNotification.ts",
+      "sha256": "8deb2a06bf67d2d7ca4eb0534fcd6bab734b909084235a6dff668c25056eb96c"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyBulletin.ts",
+      "sha256": "a64e80f40a7e0439f6de9ce2bc3fee0468520ce38b4d2294ba5c6e8a8e055f24"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyReport.ts",
+      "sha256": "c9e227f9792b0369dd0ed6f7491911ea306c2f363c8915fb7a6ec927a59380fb"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
