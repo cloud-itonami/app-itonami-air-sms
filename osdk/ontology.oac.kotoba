@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-air-sms
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.airsms.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-air-sms")
+  (:iri-base "https://itonami.cloud/ns/air-sms#")
+
+  (class :air-sms/SafetyReport
+    (:extends [:kotoba/Resource])
+    (:implements [:air-sms/DomainGovernedArtifact])
+    (:primary-key :air-sms/entityId)
+    (:required [:air-sms/entityId :air-sms/reportTitle :air-sms/reportBody :air-sms/submittedAt :air-sms/severityLevel :air-sms/isResolved])
+    (:invariant "A SafetyReport must transition through submitted → assessed → resolved states; submittedAt must always precede any resolution timestamp.")
+    (:meaning "governs"))
+
+  (class :air-sms/HazardRegisterEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:air-sms/DomainGovernedArtifact])
+    (:primary-key :air-sms/entityId)
+    (:required [:air-sms/entityId :air-sms/hazardCode :air-sms/hazardDescription :air-sms/riskScore :air-sms/lastAssessedAt :air-sms/isActive])
+    (:invariant "riskScore must be a non-negative double; lastAssessedAt must not be null when isActive is true.")
+    (:meaning "constrains"))
+
+  (class :air-sms/IosaFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:air-sms/DomainGovernedArtifact])
+    (:primary-key :air-sms/entityId)
+    (:required [:air-sms/entityId :air-sms/findingCode :air-sms/findingDetail :air-sms/auditDate :air-sms/correctiveActionDue :air-sms/isClosed])
+    (:invariant "isClosed may only be set to true after correctiveActionDue has been met or formally extended.")
+    (:meaning "governs"))
+
+  (class :air-sms/RegulatoryNotification
+    (:extends [:kotoba/Resource])
+    (:implements [:air-sms/DomainGovernedArtifact])
+    (:primary-key :air-sms/entityId)
+    (:required [:air-sms/entityId :air-sms/authorityCode :air-sms/notificationSubject :air-sms/filedAt :air-sms/acknowledgementReceived :air-sms/referenceNumber])
+    (:invariant "When isMandatory is true, a linked RegulatoryNotification must exist within 24 hours of occurredAt.")
+    (:meaning "constrains"))
+
+  (class :air-sms/OccurrenceReport
+    (:extends [:kotoba/Resource])
+    (:implements [:air-sms/DomainGovernedArtifact])
+    (:primary-key :air-sms/entityId)
+    (:required [:air-sms/entityId :air-sms/occurrenceType :air-sms/occurrenceSummary :air-sms/occurredAt :air-sms/aircraftRegistration :air-sms/isMandatory])
+    (:invariant "isAcknowledged must remain false until at least one distribution recipient has confirmed receipt.")
+    (:meaning "governs"))
+
+  (class :air-sms/SafetyBulletin
+    (:extends [:kotoba/Resource])
+    (:implements [:air-sms/DomainGovernedArtifact])
+    (:primary-key :air-sms/entityId)
+    (:required [:air-sms/entityId :air-sms/bulletinNumber :air-sms/bulletinContent :air-sms/issuedAt :air-sms/distributionScope :air-sms/isAcknowledged])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An internal or industry safety bulletin disseminated to operational personnel regarding emerging risks or best practices."))
+
+  (relation :air-sms/hazardReportedIn
+    (:from :air-sms/SafetyReport)
+    (:to :air-sms/HazardRegisterEntry)
+    (:foreign-key :air-sms/entityId))
+
+  (relation :air-sms/iosaFindingTriggered
+    (:from :air-sms/IosaFinding)
+    (:to :air-sms/SafetyReport)
+    (:foreign-key :air-sms/entityId))
+
+  (relation :air-sms/occurrenceFiledTo
+    (:from :air-sms/OccurrenceReport)
+    (:to :air-sms/RegulatoryNotification)
+    (:foreign-key :air-sms/entityId))
+
+  (relation :air-sms/bulletinAddresses
+    (:from :air-sms/SafetyBulletin)
+    (:to :air-sms/HazardRegisterEntry)
+    (:foreign-key :air-sms/entityId))
+
+  (relation :air-sms/notificationReferences
+    (:from :air-sms/RegulatoryNotification)
+    (:to :air-sms/IosaFinding)
+    (:foreign-key :air-sms/entityId))
+
+  (action :air-sms/submit-safety-report
+    (:target :air-sms/SafetyReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new safety report record and sets the submittedAt timestamp."))
+
+  (action :air-sms/assess-hazard-risk
+    (:target :air-sms/HazardRegisterEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculates the riskScore and updates lastAssessedAt for a hazard register entry."))
+
+  (action :air-sms/close-iosa-finding
+    (:target :air-sms/IosaFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an IOSA finding as closed after corrective action verification."))
+
+  (action :air-sms/file-regulatory-notification
+    (:target :air-sms/RegulatoryNotification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new regulatory notification and records the filing timestamp."))
+
+  (action :air-sms/acknowledge-safety-bulletin
+    (:target :air-sms/SafetyBulletin)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records personnel acknowledgement of a safety bulletin distribution."))
+
+)
