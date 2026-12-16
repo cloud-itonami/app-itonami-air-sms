@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OccurrenceReport } from './OccurrenceReport.js';
 import type { IosaFinding } from './IosaFinding.js';
+import type { OccurrenceReport } from './OccurrenceReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +19,24 @@ import type {
 export namespace RegulatoryNotification {
   export type PropertyKeys =
     | 'acknowledgementReceived'
-    | 'authorityCode'
+    | 'acknowledgementRef'
+    | 'authorityName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'filedAt'
     | 'governanceStatus'
-    | 'notificationSubject'
-    | 'referenceNumber'
+    | 'notificationType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly iosaFindings: IosaFinding.ObjectSet;
-    readonly occurrenceReports: $SingleLinkAccessor<OccurrenceReport>;
+    readonly iosaFinding: $SingleLinkAccessor<IosaFinding>;
+    readonly occurrenceReports: OccurrenceReport.ObjectSet;
   }
 
   export interface Props {
@@ -46,9 +49,21 @@ export namespace RegulatoryNotification {
     /**
      *   property status: active
      *
-     *   display name: 'AuthorityCode'
+     *   display name: 'AcknowledgementRef'
      */
-    readonly authorityCode: $PropType['string'] | undefined;
+    readonly acknowledgementRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AuthorityName'
+     */
+    readonly authorityName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +103,21 @@ export namespace RegulatoryNotification {
     /**
      *   property status: active
      *
-     *   display name: 'NotificationSubject'
+     *   display name: 'NotificationType'
      */
-    readonly notificationSubject: $PropType['string'] | undefined;
+    readonly notificationType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReferenceNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly referenceNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface RegulatoryNotification extends $ObjectTypeDefinition {
     strictProps: RegulatoryNotification.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegulatoryNotification';
-    description: 'A formal notification filed with an aviation regulatory authority regarding a safety occurrence or compliance matter.';
+    description: 'A formal notification filed with an aviation regulatory authority regarding a safety event, IOSA finding, or compliance matter.';
     displayName: 'Regulatory Notification';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface RegulatoryNotification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      iosaFindings: $ObjectMetadata.Link<IosaFinding, true>;
-      occurrenceReports: $ObjectMetadata.Link<OccurrenceReport, false>;
+      iosaFinding: $ObjectMetadata.Link<IosaFinding, false>;
+      occurrenceReports: $ObjectMetadata.Link<OccurrenceReport, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +191,21 @@ export interface RegulatoryNotification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AuthorityCode'
+       *   display name: 'AcknowledgementRef'
        */
-      authorityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      acknowledgementRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AuthorityName'
+       */
+      authorityName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +245,21 @@ export interface RegulatoryNotification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NotificationSubject'
+       *   display name: 'NotificationType'
        */
-      notificationSubject: $PropertyDef<'string', 'nullable', 'single'>;
+      notificationType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferenceNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      referenceNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

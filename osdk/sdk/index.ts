@@ -4,6 +4,7 @@ export {
   closeIosaFinding,
   fileRegulatoryNotification,
   submitSafetyReport,
+  submitSafetyReport2,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -11,8 +12,10 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
+  RepositoryAnchor,
   HazardRegisterEntry,
   IosaFinding,
+  SekaiShushuDomain,
   OccurrenceReport,
   RegulatoryNotification,
   SafetyBulletin,

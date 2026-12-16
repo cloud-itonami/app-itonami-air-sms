@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HazardRegisterEntry } from './HazardRegisterEntry.js';
-import type { IosaFinding } from './IosaFinding.js';
+import type { OccurrenceReport } from './OccurrenceReport.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +20,37 @@ import type {
 
 export namespace SafetyReport {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
+    | 'isMandatory'
+    | 'ontologyVerificationState'
     | 'reportBody'
+    | 'reporterId'
     | 'reportTitle'
-    | 'severityLevel'
+    | 'repositoryAnchorId'
+    | 'riskScore'
     | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hazardEntries: HazardRegisterEntry.ObjectSet;
-    readonly iosaFindings: $SingleLinkAccessor<IosaFinding>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly hazardRegisterEntry: $SingleLinkAccessor<HazardRegisterEntry>;
+    readonly occurrenceReport: $SingleLinkAccessor<OccurrenceReport>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +84,15 @@ export namespace SafetyReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'IsMandatory'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly isMandatory: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +102,27 @@ export namespace SafetyReport {
     /**
      *   property status: active
      *
+     *   display name: 'ReporterId'
+     */
+    readonly reporterId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ReportTitle'
      */
     readonly reportTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskScore'
+     */
+    readonly riskScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +171,7 @@ export interface SafetyReport extends $ObjectTypeDefinition {
     strictProps: SafetyReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SafetyReport';
-    description: "A submitted safety report capturing an observed or reported safety event within the airline's SMS programme.";
+    description: 'A voluntary or mandatory safety report filed by aviation personnel describing an event, near-miss, or condition requiring investigation.';
     displayName: 'Safety Report';
     icon: {
       type: 'blueprint';
@@ -148,19 +180,27 @@ export interface SafetyReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hazardEntries: $ObjectMetadata.Link<HazardRegisterEntry, true>;
-      iosaFindings: $ObjectMetadata.Link<IosaFinding, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      hazardRegisterEntry: $ObjectMetadata.Link<HazardRegisterEntry, false>;
+      occurrenceReport: $ObjectMetadata.Link<OccurrenceReport, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +234,15 @@ export interface SafetyReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'IsMandatory'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +252,27 @@ export interface SafetyReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ReporterId'
+       */
+      reporterId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ReportTitle'
        */
       reportTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskScore'
+       */
+      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,10 +17,22 @@ export namespace fileRegulatoryNotification {
       nullable: true;
       type: 'boolean';
     };
-    authorityCode: {
-      displayName: 'AuthorityCode';
+    acknowledgementRef: {
+      displayName: 'AcknowledgementRef';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    authorityName: {
+      displayName: 'AuthorityName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -59,14 +71,20 @@ export namespace fileRegulatoryNotification {
       nullable: false;
       type: 'string';
     };
-    notificationSubject: {
-      displayName: 'NotificationSubject';
+    notificationType: {
+      displayName: 'NotificationType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    referenceNumber: {
-      displayName: 'ReferenceNumber';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,12 +104,16 @@ export namespace fileRegulatoryNotification {
   };
 
   /**
-   * Creates a new regulatory notification and records the filing timestamp.
+   * Creates a new regulatory notification linked to an IOSA finding or occurrence report and records the filing timestamp.
    */
   export interface Params {
     readonly acknowledgementReceived?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly authorityCode: ActionParam.PrimitiveType<'string'>;
+    readonly acknowledgementRef?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly authorityName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +127,11 @@ export namespace fileRegulatoryNotification {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly notificationSubject: ActionParam.PrimitiveType<'string'>;
+    readonly notificationType: ActionParam.PrimitiveType<'string'>;
 
-    readonly referenceNumber?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace fileRegulatoryNotification {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new regulatory notification and records the filing timestamp.
+     * Creates a new regulatory notification linked to an IOSA finding or occurrence report and records the filing timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: fileRegulatoryNotification.Params,
@@ -132,29 +156,32 @@ export namespace fileRegulatoryNotification {
 }
 
 /**
- * Creates a new regulatory notification and records the filing timestamp.
+ * Creates a new regulatory notification linked to an IOSA finding or occurrence report and records the filing timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"boolean">} [acknowledgementReceived]
- * @param {ActionParam.PrimitiveType<"string">} authorityCode
+ * @param {ActionParam.PrimitiveType<"string">} [acknowledgementRef]
+ * @param {ActionParam.PrimitiveType<"string">} authorityName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} filedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} notificationSubject
- * @param {ActionParam.PrimitiveType<"string">} [referenceNumber]
+ * @param {ActionParam.PrimitiveType<"string">} notificationType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface fileRegulatoryNotification extends ActionDefinition<fileRegulatoryNotification.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'fileRegulatoryNotification';
-    description: 'Creates a new regulatory notification and records the filing timestamp.';
+    description: 'Creates a new regulatory notification linked to an IOSA finding or occurrence report and records the filing timestamp.';
     displayName: 'File Regulatory Notification';
     modifiedEntities: {
       RegulatoryNotification: {

@@ -18,25 +18,35 @@ import type {
 
 export namespace HazardRegisterEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazardCode'
+    | 'hazardCategory'
     | 'hazardDescription'
-    | 'isActive'
     | 'lastAssessedAt'
-    | 'riskScore'
+    | 'likelihood'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'riskLevel'
+    | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly safetyBulletins: $SingleLinkAccessor<SafetyBulletin>;
-    readonly safetyReports: $SingleLinkAccessor<SafetyReport>;
+    readonly safetyBulletin: $SingleLinkAccessor<SafetyBulletin>;
+    readonly safetyReports: SafetyReport.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +80,9 @@ export namespace HazardRegisterEntry {
     /**
      *   property status: active
      *
-     *   display name: 'HazardCode'
+     *   display name: 'HazardCategory'
      */
-    readonly hazardCode: $PropType['string'] | undefined;
+    readonly hazardCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +92,39 @@ export namespace HazardRegisterEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastAssessedAt'
      */
     readonly lastAssessedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'Likelihood'
      */
-    readonly riskScore: $PropType['double'] | undefined;
+    readonly likelihood: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskLevel'
+     */
+    readonly riskLevel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Severity'
+     */
+    readonly severity: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface HazardRegisterEntry extends $ObjectTypeDefinition {
     strictProps: HazardRegisterEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HazardRegisterEntry';
-    description: "An entry in the airline's hazard register documenting identified hazards and their risk profiles.";
+    description: "An entry in the organisation's hazard register documenting an identified hazard and its assessed risk level.";
     displayName: 'Hazard Register Entry';
     icon: {
       type: 'blueprint';
@@ -148,19 +176,25 @@ export interface HazardRegisterEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      safetyBulletins: $ObjectMetadata.Link<SafetyBulletin, false>;
-      safetyReports: $ObjectMetadata.Link<SafetyReport, false>;
+      safetyBulletin: $ObjectMetadata.Link<SafetyBulletin, false>;
+      safetyReports: $ObjectMetadata.Link<SafetyReport, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +228,9 @@ export interface HazardRegisterEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazardCode'
+       *   display name: 'HazardCategory'
        */
-      hazardCode: $PropertyDef<'string', 'nullable', 'single'>;
+      hazardCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +240,39 @@ export interface HazardRegisterEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastAssessedAt'
        */
       lastAssessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'Likelihood'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      likelihood: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskLevel'
+       */
+      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Severity'
+       */
+      severity: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

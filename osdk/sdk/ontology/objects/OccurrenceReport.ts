@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { SafetyReport } from './SafetyReport.js';
 import type { RegulatoryNotification } from './RegulatoryNotification.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,20 +19,25 @@ import type {
 export namespace OccurrenceReport {
   export type PropertyKeys =
     | 'aircraftRegistration'
+    | 'canonicalTargetId'
+    | 'casualtyCount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMandatory'
-    | 'occurredAt'
-    | 'occurrenceSummary'
+    | 'investigationStatus'
+    | 'locationDescription'
+    | 'occurrenceDate'
     | 'occurrenceType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly regulatoryNotifications: RegulatoryNotification.ObjectSet;
+    readonly regulatoryNotification: $SingleLinkAccessor<RegulatoryNotification>;
+    readonly safetyReports: SafetyReport.ObjectSet;
   }
 
   export interface Props {
@@ -41,6 +47,18 @@ export namespace OccurrenceReport {
      *   display name: 'AircraftRegistration'
      */
     readonly aircraftRegistration: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CasualtyCount'
+     */
+    readonly casualtyCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +92,39 @@ export namespace OccurrenceReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsMandatory'
+     *   display name: 'InvestigationStatus'
      */
-    readonly isMandatory: $PropType['boolean'] | undefined;
+    readonly investigationStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OccurredAt'
+     *   display name: 'LocationDescription'
      */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
+    readonly locationDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OccurrenceSummary'
+     *   display name: 'OccurrenceDate'
      */
-    readonly occurrenceSummary: $PropType['string'] | undefined;
+    readonly occurrenceDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OccurrenceType'
      */
     readonly occurrenceType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +167,7 @@ export interface OccurrenceReport extends $ObjectTypeDefinition {
     strictProps: OccurrenceReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OccurrenceReport';
-    description: 'A mandatory occurrence report filed under ICAO Annex 13 or equivalent national requirements for aviation occurrences.';
+    description: 'A report documenting an aviation occurrence (accident, serious incident, or incident) as defined by ICAO Annex 13.';
     displayName: 'Occurrence Report';
     icon: {
       type: 'blueprint';
@@ -146,13 +176,14 @@ export interface OccurrenceReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      regulatoryNotifications: $ObjectMetadata.Link<RegulatoryNotification, true>;
+      regulatoryNotification: $ObjectMetadata.Link<RegulatoryNotification, false>;
+      safetyReports: $ObjectMetadata.Link<SafetyReport, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,6 +195,18 @@ export interface OccurrenceReport extends $ObjectTypeDefinition {
        *   display name: 'AircraftRegistration'
        */
       aircraftRegistration: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CasualtyCount'
+       */
+      casualtyCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +240,39 @@ export interface OccurrenceReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMandatory'
+       *   display name: 'InvestigationStatus'
        */
-      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      investigationStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OccurredAt'
+       *   display name: 'LocationDescription'
        */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      locationDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OccurrenceSummary'
+       *   display name: 'OccurrenceDate'
        */
-      occurrenceSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      occurrenceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OccurrenceType'
        */
       occurrenceType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
