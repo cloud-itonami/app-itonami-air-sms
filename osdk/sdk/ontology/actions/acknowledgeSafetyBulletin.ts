@@ -23,6 +23,18 @@ export namespace acknowledgeSafetyBulletin {
       nullable: false;
       type: 'string';
     };
+    bulletinTitle: {
+      displayName: 'BulletinTitle';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,17 +71,29 @@ export namespace acknowledgeSafetyBulletin {
       nullable: false;
       type: 'string';
     };
-    isAcknowledged: {
-      displayName: 'IsAcknowledged';
+    issuedAt: {
+      displayName: 'IssuedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    isUrgent: {
+      displayName: 'IsUrgent';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    issuedAt: {
-      displayName: 'IssuedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +110,16 @@ export namespace acknowledgeSafetyBulletin {
   };
 
   /**
-   * Records personnel acknowledgement of a safety bulletin distribution.
+   * Records that a personnel member has acknowledged receipt of an urgent safety bulletin.
    */
   export interface Params {
     readonly bulletinContent: ActionParam.PrimitiveType<'string'>;
 
     readonly bulletinNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly bulletinTitle: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +133,13 @@ export namespace acknowledgeSafetyBulletin {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAcknowledged?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isUrgent?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace acknowledgeSafetyBulletin {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records personnel acknowledgement of a safety bulletin distribution.
+     * Records that a personnel member has acknowledged receipt of an urgent safety bulletin.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: acknowledgeSafetyBulletin.Params,
@@ -132,7 +164,7 @@ export namespace acknowledgeSafetyBulletin {
 }
 
 /**
- * Records personnel acknowledgement of a safety bulletin distribution.
+ * Records that a personnel member has acknowledged receipt of an urgent safety bulletin.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -140,21 +172,25 @@ export namespace acknowledgeSafetyBulletin {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} bulletinContent
  * @param {ActionParam.PrimitiveType<"string">} bulletinNumber
+ * @param {ActionParam.PrimitiveType<"string">} bulletinTitle
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} [distributionScope]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAcknowledged]
- * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isUrgent]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface acknowledgeSafetyBulletin extends ActionDefinition<acknowledgeSafetyBulletin.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'acknowledgeSafetyBulletin';
-    description: 'Records personnel acknowledgement of a safety bulletin distribution.';
+    description: 'Records that a personnel member has acknowledged receipt of an urgent safety bulletin.';
     displayName: 'Acknowledge Safety Bulletin';
     modifiedEntities: {
       SafetyBulletin: {

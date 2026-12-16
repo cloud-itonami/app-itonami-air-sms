@@ -2,7 +2,7 @@
   "actionTypes": {
     "acknowledge-safety-bulletin": {
       "apiName": "acknowledge-safety-bulletin",
-      "description": "Records personnel acknowledgement of a safety bulletin distribution.",
+      "description": "Records that a personnel member has acknowledged receipt of an urgent safety bulletin.",
       "displayName": "Acknowledge Safety Bulletin",
       "operations": [
         {
@@ -27,6 +27,24 @@
           "description": "",
           "displayName": "BulletinNumber",
           "required": true,
+          "typeClasses": []
+        },
+        "bulletinTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BulletinTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -127,12 +145,12 @@
             }
           }
         },
-        "isAcknowledged": {
+        "isUrgent": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAcknowledged",
+          "displayName": "IsUrgent",
           "required": false,
           "typeClasses": []
         },
@@ -142,7 +160,25 @@
           },
           "description": "",
           "displayName": "IssuedAt",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +205,7 @@
     },
     "assess-hazard-risk": {
       "apiName": "assess-hazard-risk",
-      "description": "Recalculates the riskScore and updates lastAssessedAt for a hazard register entry.",
+      "description": "Updates the likelihood and severity scores on a hazard register entry and recomputes the composite risk level.",
       "displayName": "Assess Hazard Risk",
       "operations": [
         {
@@ -178,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -267,12 +312,12 @@
             }
           }
         },
-        "hazardCode": {
+        "hazardCategory": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HazardCode",
+          "displayName": "HazardCategory",
           "required": true,
           "typeClasses": []
         },
@@ -285,15 +330,6 @@
           "required": true,
           "typeClasses": []
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
         "lastAssessedAt": {
           "dataType": {
             "type": "timestamp"
@@ -303,13 +339,49 @@
           "required": false,
           "typeClasses": []
         },
-        "riskScore": {
+        "likelihood": {
           "dataType": {
-            "type": "double"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "RiskScore",
+          "displayName": "Likelihood",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RiskLevel",
+          "required": false,
+          "typeClasses": []
+        },
+        "severity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Severity",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +408,7 @@
     },
     "close-iosa-finding": {
       "apiName": "close-iosa-finding",
-      "description": "Marks an IOSA finding as closed after corrective action verification.",
+      "description": "Marks an IOSA finding as closed, records the closure timestamp, and requires verification evidence.",
       "displayName": "Close IOSA Finding",
       "operations": [
         {
@@ -354,12 +426,30 @@
           "required": true,
           "typeClasses": []
         },
-        "correctiveActionDue": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CorrectiveActionDue",
+          "displayName": "ClosedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "correctiveActionPlan": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CorrectiveActionPlan",
           "required": false,
           "typeClasses": []
         },
@@ -426,12 +516,12 @@
           "required": true,
           "typeClasses": []
         },
-        "findingDetail": {
+        "findingDescription": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FindingDetail",
+          "displayName": "FindingDescription",
           "required": true,
           "typeClasses": []
         },
@@ -479,6 +569,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -503,7 +611,7 @@
     },
     "file-regulatory-notification": {
       "apiName": "file-regulatory-notification",
-      "description": "Creates a new regulatory notification and records the filing timestamp.",
+      "description": "Creates a new regulatory notification linked to an IOSA finding or occurrence report and records the filing timestamp.",
       "displayName": "File Regulatory Notification",
       "operations": [
         {
@@ -521,13 +629,31 @@
           "required": false,
           "typeClasses": []
         },
-        "authorityCode": {
+        "acknowledgementRef": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AuthorityCode",
+          "displayName": "AcknowledgementRef",
+          "required": false,
+          "typeClasses": []
+        },
+        "authorityName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AuthorityName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -628,21 +754,30 @@
             }
           }
         },
-        "notificationSubject": {
+        "notificationType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NotificationSubject",
+          "displayName": "NotificationType",
           "required": true,
           "typeClasses": []
         },
-        "referenceNumber": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReferenceNumber",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +805,7 @@
     },
     "submit-safety-report": {
       "apiName": "submit-safety-report",
-      "description": "Creates a new safety report record and sets the submittedAt timestamp.",
+      "description": "Creates a new safety report record, validates required fields, and assigns an initial risk score based on reporter input.",
       "displayName": "Submit Safety Report",
       "operations": [
         {
@@ -679,6 +814,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,12 +912,21 @@
             }
           }
         },
-        "isResolved": {
+        "isMandatory": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsResolved",
+          "displayName": "IsMandatory",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -795,12 +948,30 @@
           "required": true,
           "typeClasses": []
         },
-        "severityLevel": {
+        "reporterId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SeverityLevel",
+          "displayName": "ReporterId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RiskScore",
           "required": false,
           "typeClasses": []
         },
@@ -810,7 +981,7 @@
           },
           "description": "",
           "displayName": "SubmittedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -834,121 +1005,316 @@
       },
       "rid": "ri.action.submit-safety-report",
       "status": "ACTIVE"
+    },
+    "submit-safety-report-2": {
+      "apiName": "submit-safety-report-2",
+      "description": "Creates a new safety report record, validates required fields, and assigns an initial risk score based on reporter input.",
+      "displayName": "Submit Safety Report",
+      "operations": [
+        {
+          "objectTypeApiName": "SafetyReport",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isMandatory": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsMandatory",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportBody": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportBody",
+          "required": true,
+          "typeClasses": []
+        },
+        "reportTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "reporterId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReporterId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RiskScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.submit-safety-report-2",
+      "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-air-sms under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "HazardRegisterEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -958,19 +1324,18 @@
       "linkTypes": [
         {
           "apiName": "safetyReports",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "safetyReports",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SafetyReport.hazard-reported-in.HazardRegisterEntry",
+          "linkTypeRid": "ri.HazardRegisterEntry.hazard-register-entry-has-safety-report.SafetyReport",
           "objectTypeApiName": "SafetyReport",
           "status": "ACTIVE"
         },
         {
-          "apiName": "safetyBulletins",
+          "apiName": "safetyBulletin",
           "cardinality": "ONE",
-          "displayName": "safetyBulletins",
+          "displayName": "safetyBulletin",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SafetyBulletin.bulletin-addresses.HazardRegisterEntry",
+          "linkTypeRid": "ri.SafetyBulletin.safety-bulletin-references-hazard-register-entry.HazardRegisterEntry",
           "objectTypeApiName": "SafetyBulletin",
           "status": "ACTIVE"
         }
@@ -979,7 +1344,7 @@
         "aliases": [],
         "apiName": "HazardRegisterEntry",
         "datasources": [],
-        "description": "An entry in the airline's hazard register documenting identified hazards and their risk profiles.",
+        "description": "An entry in the organisation's hazard register documenting an identified hazard and its assessed risk level.",
         "displayName": "Hazard Register Entry",
         "icon": {
           "color": "#2D72D2",
@@ -989,6 +1354,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HazardRegisterEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1049,12 +1426,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hazardCode": {
+          "hazardCategory": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HazardCode",
-            "rid": "ri.HazardRegisterEntry.hazardCode",
+            "displayName": "HazardCategory",
+            "rid": "ri.HazardRegisterEntry.hazardCategory",
             "status": {
               "type": "active"
             },
@@ -1073,18 +1450,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.HazardRegisterEntry.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lastAssessedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1097,12 +1462,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "riskScore": {
+          "likelihood": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "RiskScore",
-            "rid": "ri.HazardRegisterEntry.riskScore",
+            "displayName": "Likelihood",
+            "rid": "ri.HazardRegisterEntry.likelihood",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HazardRegisterEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HazardRegisterEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riskLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RiskLevel",
+            "rid": "ri.HazardRegisterEntry.riskLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Severity",
+            "rid": "ri.HazardRegisterEntry.severity",
             "status": {
               "type": "active"
             },
@@ -1143,7 +1556,7 @@
     "IosaFinding": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1152,19 +1565,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "safetyReports",
-          "cardinality": "MANY",
-          "displayName": "safetyReports",
-          "linkTypeRid": "ri.IosaFinding.iosa-finding-triggered.SafetyReport",
-          "objectTypeApiName": "SafetyReport",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "regulatoryNotifications",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "regulatoryNotifications",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RegulatoryNotification.notification-references.IosaFinding",
+          "linkTypeRid": "ri.IosaFinding.iosa-finding-triggers-regulatory-notification.RegulatoryNotification",
           "objectTypeApiName": "RegulatoryNotification",
           "status": "ACTIVE"
         }
@@ -1173,7 +1577,7 @@
         "aliases": [],
         "apiName": "IosaFinding",
         "datasources": [],
-        "description": "An audit finding recorded under the IATA Operational Safety Audit (IOSA) programme.",
+        "description": "A finding raised during an IATA Operational Safety Audit (IOSA) requiring corrective action and closure tracking.",
         "displayName": "IOSA Finding",
         "icon": {
           "color": "#2D72D2",
@@ -1195,12 +1599,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "correctiveActionDue": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IosaFinding.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "closedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CorrectiveActionDue",
-            "rid": "ri.IosaFinding.correctiveActionDue",
+            "displayName": "ClosedAt",
+            "rid": "ri.IosaFinding.closedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "correctiveActionPlan": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CorrectiveActionPlan",
+            "rid": "ri.IosaFinding.correctiveActionPlan",
             "status": {
               "type": "active"
             },
@@ -1267,12 +1695,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingDetail": {
+          "findingDescription": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FindingDetail",
-            "rid": "ri.IosaFinding.findingDetail",
+            "displayName": "FindingDescription",
+            "rid": "ri.IosaFinding.findingDescription",
             "status": {
               "type": "active"
             },
@@ -1297,6 +1725,30 @@
             },
             "displayName": "IsClosed",
             "rid": "ri.IosaFinding.isClosed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IosaFinding.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IosaFinding.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1337,7 +1789,7 @@
     "OccurrenceReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1346,10 +1798,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "regulatoryNotifications",
+          "apiName": "safetyReports",
           "cardinality": "MANY",
-          "displayName": "regulatoryNotifications",
-          "linkTypeRid": "ri.OccurrenceReport.occurrence-filed-to.RegulatoryNotification",
+          "displayName": "safetyReports",
+          "linkTypeRid": "ri.OccurrenceReport.occurrence-report-generates-safety-report.SafetyReport",
+          "objectTypeApiName": "SafetyReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "regulatoryNotification",
+          "cardinality": "ONE",
+          "displayName": "regulatoryNotification",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RegulatoryNotification.regulatory-notification-acknowledges-occurrence-repo.OccurrenceReport",
           "objectTypeApiName": "RegulatoryNotification",
           "status": "ACTIVE"
         }
@@ -1358,7 +1819,7 @@
         "aliases": [],
         "apiName": "OccurrenceReport",
         "datasources": [],
-        "description": "A mandatory occurrence report filed under ICAO Annex 13 or equivalent national requirements for aviation occurrences.",
+        "description": "A report documenting an aviation occurrence (accident, serious incident, or incident) as defined by ICAO Annex 13.",
         "displayName": "Occurrence Report",
         "icon": {
           "color": "#2D72D2",
@@ -1374,6 +1835,30 @@
             },
             "displayName": "AircraftRegistration",
             "rid": "ri.OccurrenceReport.aircraftRegistration",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OccurrenceReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "casualtyCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CasualtyCount",
+            "rid": "ri.OccurrenceReport.casualtyCount",
             "status": {
               "type": "active"
             },
@@ -1440,36 +1925,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMandatory": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsMandatory",
-            "rid": "ri.OccurrenceReport.isMandatory",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "occurredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "OccurredAt",
-            "rid": "ri.OccurrenceReport.occurredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "occurrenceSummary": {
+          "investigationStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OccurrenceSummary",
-            "rid": "ri.OccurrenceReport.occurrenceSummary",
+            "displayName": "InvestigationStatus",
+            "rid": "ri.OccurrenceReport.investigationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "locationDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LocationDescription",
+            "rid": "ri.OccurrenceReport.locationDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "occurrenceDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OccurrenceDate",
+            "rid": "ri.OccurrenceReport.occurrenceDate",
             "status": {
               "type": "active"
             },
@@ -1482,6 +1967,30 @@
             },
             "displayName": "OccurrenceType",
             "rid": "ri.OccurrenceReport.occurrenceType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OccurrenceReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OccurrenceReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1522,7 +2031,7 @@
     "RegulatoryNotification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1531,20 +2040,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "occurrenceReports",
+          "apiName": "iosaFinding",
           "cardinality": "ONE",
-          "displayName": "occurrenceReports",
+          "displayName": "iosaFinding",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OccurrenceReport.occurrence-filed-to.RegulatoryNotification",
-          "objectTypeApiName": "OccurrenceReport",
+          "linkTypeRid": "ri.IosaFinding.iosa-finding-triggers-regulatory-notification.RegulatoryNotification",
+          "objectTypeApiName": "IosaFinding",
           "status": "ACTIVE"
         },
         {
-          "apiName": "iosaFindings",
+          "apiName": "occurrenceReports",
           "cardinality": "MANY",
-          "displayName": "iosaFindings",
-          "linkTypeRid": "ri.RegulatoryNotification.notification-references.IosaFinding",
-          "objectTypeApiName": "IosaFinding",
+          "displayName": "occurrenceReports",
+          "linkTypeRid": "ri.RegulatoryNotification.regulatory-notification-acknowledges-occurrence-repo.OccurrenceReport",
+          "objectTypeApiName": "OccurrenceReport",
           "status": "ACTIVE"
         }
       ],
@@ -1552,7 +2061,7 @@
         "aliases": [],
         "apiName": "RegulatoryNotification",
         "datasources": [],
-        "description": "A formal notification filed with an aviation regulatory authority regarding a safety occurrence or compliance matter.",
+        "description": "A formal notification filed with an aviation regulatory authority regarding a safety event, IOSA finding, or compliance matter.",
         "displayName": "Regulatory Notification",
         "icon": {
           "color": "#2D72D2",
@@ -1574,12 +2083,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "authorityCode": {
+          "acknowledgementRef": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AuthorityCode",
-            "rid": "ri.RegulatoryNotification.authorityCode",
+            "displayName": "AcknowledgementRef",
+            "rid": "ri.RegulatoryNotification.acknowledgementRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "authorityName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AuthorityName",
+            "rid": "ri.RegulatoryNotification.authorityName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegulatoryNotification.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1658,24 +2191,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "notificationSubject": {
+          "notificationType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NotificationSubject",
-            "rid": "ri.RegulatoryNotification.notificationSubject",
+            "displayName": "NotificationType",
+            "rid": "ri.RegulatoryNotification.notificationType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "referenceNumber": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReferenceNumber",
-            "rid": "ri.RegulatoryNotification.referenceNumber",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegulatoryNotification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegulatoryNotification.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1716,7 +2261,7 @@
     "SafetyBulletin": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1725,10 +2270,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "hazardEntries",
+          "apiName": "hazardRegisterEntries",
           "cardinality": "MANY",
-          "displayName": "hazardEntries",
-          "linkTypeRid": "ri.SafetyBulletin.bulletin-addresses.HazardRegisterEntry",
+          "displayName": "hazardRegisterEntries",
+          "linkTypeRid": "ri.SafetyBulletin.safety-bulletin-references-hazard-register-entry.HazardRegisterEntry",
           "objectTypeApiName": "HazardRegisterEntry",
           "status": "ACTIVE"
         }
@@ -1737,7 +2282,7 @@
         "aliases": [],
         "apiName": "SafetyBulletin",
         "datasources": [],
-        "description": "An internal or industry safety bulletin disseminated to operational personnel regarding emerging risks or best practices.",
+        "description": "An internal or industry-wide safety bulletin issued to disseminate safety information, lessons learned, or urgent safety alerts to all personnel.",
         "displayName": "Safety Bulletin",
         "icon": {
           "color": "#2D72D2",
@@ -1765,6 +2310,30 @@
             },
             "displayName": "BulletinNumber",
             "rid": "ri.SafetyBulletin.bulletinNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "bulletinTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BulletinTitle",
+            "rid": "ri.SafetyBulletin.bulletinTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SafetyBulletin.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1843,12 +2412,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAcknowledged": {
+          "isUrgent": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAcknowledged",
-            "rid": "ri.SafetyBulletin.isAcknowledged",
+            "displayName": "IsUrgent",
+            "rid": "ri.SafetyBulletin.isUrgent",
             "status": {
               "type": "active"
             },
@@ -1861,6 +2430,30 @@
             },
             "displayName": "IssuedAt",
             "rid": "ri.SafetyBulletin.issuedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SafetyBulletin.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SafetyBulletin.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1901,7 +2494,7 @@
     "SafetyReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1910,20 +2503,39 @@
       },
       "linkTypes": [
         {
-          "apiName": "hazardEntries",
-          "cardinality": "MANY",
-          "displayName": "hazardEntries",
-          "linkTypeRid": "ri.SafetyReport.hazard-reported-in.HazardRegisterEntry",
+          "apiName": "hazardRegisterEntry",
+          "cardinality": "ONE",
+          "displayName": "hazardRegisterEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HazardRegisterEntry.hazard-register-entry-has-safety-report.SafetyReport",
           "objectTypeApiName": "HazardRegisterEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "iosaFindings",
+          "apiName": "occurrenceReport",
           "cardinality": "ONE",
-          "displayName": "iosaFindings",
+          "displayName": "occurrenceReport",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IosaFinding.iosa-finding-triggered.SafetyReport",
-          "objectTypeApiName": "IosaFinding",
+          "linkTypeRid": "ri.OccurrenceReport.occurrence-report-generates-safety-report.SafetyReport",
+          "objectTypeApiName": "OccurrenceReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.air-sms-to-repository-anchor.SafetyReport",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.air-sms-to-canonical-parent.SafetyReport",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2543,7 @@
         "aliases": [],
         "apiName": "SafetyReport",
         "datasources": [],
-        "description": "A submitted safety report capturing an observed or reported safety event within the airline's SMS programme.",
+        "description": "A voluntary or mandatory safety report filed by aviation personnel describing an event, near-miss, or condition requiring investigation.",
         "displayName": "Safety Report",
         "icon": {
           "color": "#2D72D2",
@@ -1941,6 +2553,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SafetyReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2001,12 +2625,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isResolved": {
+          "isMandatory": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsResolved",
-            "rid": "ri.SafetyReport.isResolved",
+            "displayName": "IsMandatory",
+            "rid": "ri.SafetyReport.isMandatory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SafetyReport.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2037,12 +2673,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityLevel": {
+          "reporterId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SeverityLevel",
-            "rid": "ri.SafetyReport.severityLevel",
+            "displayName": "ReporterId",
+            "rid": "ri.SafetyReport.reporterId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SafetyReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riskScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RiskScore",
+            "rid": "ri.SafetyReport.riskScore",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2751,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "airSmsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "airSmsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.air-sms-to-repository-anchor.SafetyReport",
+          "objectTypeApiName": "SafetyReport",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "airSmsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "airSmsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.air-sms-to-canonical-parent.SafetyReport",
+          "objectTypeApiName": "SafetyReport",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAirSms",
-    "description": "Ontology for airline safety management covering safety reports, hazard registers, IOSA findings, regulatory notifications, occurrence reports, safety bulletins, dangerous goods screening, and security",
-    "displayName": "Airline Safety Management Ontology",
+    "description": "Ontology for an airline SMS covering safety reports, hazard register entries, IOSA findings, regulatory notifications, occurrence reports, and safety bulletins.",
+    "displayName": "Airline Safety Management",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-sms-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SafetyReport } from './SafetyReport.js';
 import type { RegulatoryNotification } from './RegulatoryNotification.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,21 +18,24 @@ import type {
 export namespace IosaFinding {
   export type PropertyKeys =
     | 'auditDate'
-    | 'correctiveActionDue'
+    | 'canonicalTargetId'
+    | 'closedAt'
+    | 'correctiveActionPlan'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'findingCode'
-    | 'findingDetail'
+    | 'findingDescription'
     | 'governanceStatus'
     | 'isClosed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly regulatoryNotifications: $SingleLinkAccessor<RegulatoryNotification>;
-    readonly safetyReports: SafetyReport.ObjectSet;
+    readonly regulatoryNotifications: RegulatoryNotification.ObjectSet;
   }
 
   export interface Props {
@@ -46,9 +48,21 @@ export namespace IosaFinding {
     /**
      *   property status: active
      *
-     *   display name: 'CorrectiveActionDue'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly correctiveActionDue: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClosedAt'
+     */
+    readonly closedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CorrectiveActionPlan'
+     */
+    readonly correctiveActionPlan: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +96,9 @@ export namespace IosaFinding {
     /**
      *   property status: active
      *
-     *   display name: 'FindingDetail'
+     *   display name: 'FindingDescription'
      */
-    readonly findingDetail: $PropType['string'] | undefined;
+    readonly findingDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,6 +111,18 @@ export namespace IosaFinding {
      *   display name: 'IsClosed'
      */
     readonly isClosed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface IosaFinding extends $ObjectTypeDefinition {
     strictProps: IosaFinding.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IosaFinding';
-    description: 'An audit finding recorded under the IATA Operational Safety Audit (IOSA) programme.';
+    description: 'A finding raised during an IATA Operational Safety Audit (IOSA) requiring corrective action and closure tracking.';
     displayName: 'IOSA Finding';
     icon: {
       type: 'blueprint';
@@ -148,14 +174,13 @@ export interface IosaFinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      regulatoryNotifications: $ObjectMetadata.Link<RegulatoryNotification, false>;
-      safetyReports: $ObjectMetadata.Link<SafetyReport, true>;
+      regulatoryNotifications: $ObjectMetadata.Link<RegulatoryNotification, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +195,21 @@ export interface IosaFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CorrectiveActionDue'
+       *   display name: 'CanonicalTargetId'
        */
-      correctiveActionDue: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClosedAt'
+       */
+      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CorrectiveActionPlan'
+       */
+      correctiveActionPlan: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +243,9 @@ export interface IosaFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FindingDetail'
+       *   display name: 'FindingDescription'
        */
-      findingDetail: $PropertyDef<'string', 'nullable', 'single'>;
+      findingDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,6 +258,18 @@ export interface IosaFinding extends $ObjectTypeDefinition {
        *   display name: 'IsClosed'
        */
       isClosed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

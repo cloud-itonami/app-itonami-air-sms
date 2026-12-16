@@ -6,111 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-air-sms")
   (:iri-base "https://itonami.cloud/ns/air-sms#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :air-sms/SafetyReport
     (:extends [:kotoba/Resource])
-    (:implements [:air-sms/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-sms/entityId)
-    (:required [:air-sms/entityId :air-sms/reportTitle :air-sms/reportBody :air-sms/submittedAt :air-sms/severityLevel :air-sms/isResolved])
-    (:invariant "A SafetyReport must transition through submitted → assessed → resolved states; submittedAt must always precede any resolution timestamp.")
-    (:meaning "governs"))
+    (:required [:air-sms/entityId :air-sms/reportTitle :air-sms/reportBody :air-sms/reporterId :air-sms/submittedAt :air-sms/isMandatory :air-sms/riskScore])
+    (:invariant "A SafetyReport must transition through submitted → triaged → investigated → closed in order; no backward transitions are permitted.")
+    (:meaning "governs the state transitions of a SafetyReport from submission through triage to closure"))
 
   (class :air-sms/HazardRegisterEntry
     (:extends [:kotoba/Resource])
-    (:implements [:air-sms/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-sms/entityId)
-    (:required [:air-sms/entityId :air-sms/hazardCode :air-sms/hazardDescription :air-sms/riskScore :air-sms/lastAssessedAt :air-sms/isActive])
-    (:invariant "riskScore must be a non-negative double; lastAssessedAt must not be null when isActive is true.")
-    (:meaning "constrains"))
+    (:required [:air-sms/entityId :air-sms/hazardDescription :air-sms/hazardCategory :air-sms/likelihood :air-sms/severity :air-sms/riskLevel :air-sms/lastAssessedAt])
+    (:invariant "Risk level is deterministically derived from likelihood × severity; manual override requires a documented justification field.")
+    (:meaning "encodes the 5×5 likelihood-severity matrix used to compute risk levels for HazardRegisterEntry"))
 
   (class :air-sms/IosaFinding
     (:extends [:kotoba/Resource])
-    (:implements [:air-sms/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-sms/entityId)
-    (:required [:air-sms/entityId :air-sms/findingCode :air-sms/findingDetail :air-sms/auditDate :air-sms/correctiveActionDue :air-sms/isClosed])
-    (:invariant "isClosed may only be set to true after correctiveActionDue has been met or formally extended.")
-    (:meaning "governs"))
+    (:required [:air-sms/entityId :air-sms/findingCode :air-sms/findingDescription :air-sms/auditDate :air-sms/correctiveActionPlan :air-sms/isClosed :air-sms/closedAt])
+    (:invariant "An IosaFinding cannot be marked closed unless correctiveActionPlan is non-empty and a verification timestamp exists.")
+    (:meaning "enforces the closure protocol for IOSA findings including verification evidence requirements"))
 
   (class :air-sms/RegulatoryNotification
     (:extends [:kotoba/Resource])
-    (:implements [:air-sms/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-sms/entityId)
-    (:required [:air-sms/entityId :air-sms/authorityCode :air-sms/notificationSubject :air-sms/filedAt :air-sms/acknowledgementReceived :air-sms/referenceNumber])
-    (:invariant "When isMandatory is true, a linked RegulatoryNotification must exist within 24 hours of occurredAt.")
-    (:meaning "constrains"))
+    (:required [:air-sms/entityId :air-sms/authorityName :air-sms/notificationType :air-sms/filedAt :air-sms/acknowledgementReceived :air-sms/acknowledgementRef])
+    (:invariant "A RegulatoryNotification must be filed within 72 hours of the associated occurrence or IOSA finding audit date.")
+    (:meaning "enforces time-bound filing requirements for RegulatoryNotification relative to the triggering event"))
 
   (class :air-sms/OccurrenceReport
     (:extends [:kotoba/Resource])
-    (:implements [:air-sms/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-sms/entityId)
-    (:required [:air-sms/entityId :air-sms/occurrenceType :air-sms/occurrenceSummary :air-sms/occurredAt :air-sms/aircraftRegistration :air-sms/isMandatory])
-    (:invariant "isAcknowledged must remain false until at least one distribution recipient has confirmed receipt.")
-    (:meaning "governs"))
+    (:required [:air-sms/entityId :air-sms/occurrenceType :air-sms/occurrenceDate :air-sms/aircraftRegistration :air-sms/locationDescription :air-sms/casualtyCount :air-sms/investigationStatus])
+    (:invariant "An urgent SafetyBulletin requires acknowledgement from all distribution scope recipients within 24 hours of issuance.")
+    (:meaning "classifies SafetyBulletin distribution and response requirements based on urgency flag"))
 
   (class :air-sms/SafetyBulletin
     (:extends [:kotoba/Resource])
-    (:implements [:air-sms/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-sms/entityId)
-    (:required [:air-sms/entityId :air-sms/bulletinNumber :air-sms/bulletinContent :air-sms/issuedAt :air-sms/distributionScope :air-sms/isAcknowledged])
+    (:required [:air-sms/entityId :air-sms/bulletinNumber :air-sms/bulletinTitle :air-sms/bulletinContent :air-sms/issuedAt :air-sms/isUrgent :air-sms/distributionScope])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An internal or industry safety bulletin disseminated to operational personnel regarding emerging risks or best practices."))
+    (:meaning "An internal or industry-wide safety bulletin issued to disseminate safety information, lessons learned, or urgent safety alerts to all personnel."))
 
-  (relation :air-sms/hazardReportedIn
-    (:from :air-sms/SafetyReport)
-    (:to :air-sms/HazardRegisterEntry)
-    (:foreign-key :air-sms/entityId))
-
-  (relation :air-sms/iosaFindingTriggered
-    (:from :air-sms/IosaFinding)
+  (relation :air-sms/hazardRegisterEntryHasSafetyReport
+    (:from :air-sms/HazardRegisterEntry)
     (:to :air-sms/SafetyReport)
     (:foreign-key :air-sms/entityId))
 
-  (relation :air-sms/occurrenceFiledTo
-    (:from :air-sms/OccurrenceReport)
+  (relation :air-sms/iosaFindingTriggersRegulatoryNotification
+    (:from :air-sms/IosaFinding)
     (:to :air-sms/RegulatoryNotification)
     (:foreign-key :air-sms/entityId))
 
-  (relation :air-sms/bulletinAddresses
+  (relation :air-sms/occurrenceReportGeneratesSafetyReport
+    (:from :air-sms/OccurrenceReport)
+    (:to :air-sms/SafetyReport)
+    (:foreign-key :air-sms/entityId))
+
+  (relation :air-sms/safetyBulletinReferencesHazardRegisterEntry
     (:from :air-sms/SafetyBulletin)
     (:to :air-sms/HazardRegisterEntry)
     (:foreign-key :air-sms/entityId))
 
-  (relation :air-sms/notificationReferences
+  (relation :air-sms/regulatoryNotificationAcknowledgesOccurrenceRepo
     (:from :air-sms/RegulatoryNotification)
-    (:to :air-sms/IosaFinding)
+    (:to :air-sms/OccurrenceReport)
     (:foreign-key :air-sms/entityId))
+
+  (cross-relation :air-sms/airSmsToRepositoryAnchor
+    (:from :air-sms/SafetyReport)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :air-sms/repositoryAnchorId))
+
+  (cross-relation :air-sms/airSmsToCanonicalParent
+    (:from :air-sms/SafetyReport)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :air-sms/canonicalTargetId))
 
   (action :air-sms/submit-safety-report
     (:target :air-sms/SafetyReport)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new safety report record and sets the submittedAt timestamp."))
+    (:meaning "Creates a new safety report record, validates required fields, and assigns an initial risk score based on reporter input."))
 
   (action :air-sms/assess-hazard-risk
     (:target :air-sms/HazardRegisterEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Recalculates the riskScore and updates lastAssessedAt for a hazard register entry."))
+    (:meaning "Updates the likelihood and severity scores on a hazard register entry and recomputes the composite risk level."))
 
   (action :air-sms/close-iosa-finding
     (:target :air-sms/IosaFinding)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks an IOSA finding as closed after corrective action verification."))
+    (:meaning "Marks an IOSA finding as closed, records the closure timestamp, and requires verification evidence."))
 
   (action :air-sms/file-regulatory-notification
     (:target :air-sms/RegulatoryNotification)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new regulatory notification and records the filing timestamp."))
+    (:meaning "Creates a new regulatory notification linked to an IOSA finding or occurrence report and records the filing timestamp."))
+
+  (action :air-sms/submit-safety-report-2
+    (:target :air-sms/SafetyReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new safety report record, validates required fields, and assigns an initial risk score based on reporter input."))
 
   (action :air-sms/acknowledge-safety-bulletin
     (:target :air-sms/SafetyBulletin)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records personnel acknowledgement of a safety bulletin distribution."))
+    (:meaning "Records that a personnel member has acknowledged receipt of an urgent safety bulletin."))
 
 )

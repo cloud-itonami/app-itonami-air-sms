@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-air-sms under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objSafetyReport = defineObject({
   apiName: "SafetyReport",
   displayName: "Safety Report",
   pluralDisplayName: "Safety Reports",
-  description: "A submitted safety report capturing an observed or reported safety event within the airline's SMS programme.",
+  description: "A voluntary or mandatory safety report filed by aviation personnel describing an event, near-miss, or condition requiring investigation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,13 +136,17 @@ export const objSafetyReport = defineObject({
     entityId: str(),
     reportTitle: str(),
     reportBody: str(),
+    reporterId: str(),
     submittedAt: ts(),
-    severityLevel: int(),
-    isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isMandatory: bool(),
+    riskScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +156,25 @@ export const objHazardRegisterEntry = defineObject({
   apiName: "HazardRegisterEntry",
   displayName: "Hazard Register Entry",
   pluralDisplayName: "Hazard Register Entrys",
-  description: "An entry in the airline's hazard register documenting identified hazards and their risk profiles.",
+  description: "An entry in the organisation's hazard register documenting an identified hazard and its assessed risk level.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    hazardCode: str(),
     hazardDescription: str(),
-    riskScore: dbl(),
+    hazardCategory: str(),
+    likelihood: int(),
+    severity: int(),
+    riskLevel: str(),
     lastAssessedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +184,25 @@ export const objIosaFinding = defineObject({
   apiName: "IosaFinding",
   displayName: "IOSA Finding",
   pluralDisplayName: "IOSA Findings",
-  description: "An audit finding recorded under the IATA Operational Safety Audit (IOSA) programme.",
+  description: "A finding raised during an IATA Operational Safety Audit (IOSA) requiring corrective action and closure tracking.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     findingCode: str(),
-    findingDetail: str(),
+    findingDescription: str(),
     auditDate: ts(),
-    correctiveActionDue: ts(),
+    correctiveActionPlan: str(),
     isClosed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    closedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +212,24 @@ export const objRegulatoryNotification = defineObject({
   apiName: "RegulatoryNotification",
   displayName: "Regulatory Notification",
   pluralDisplayName: "Regulatory Notifications",
-  description: "A formal notification filed with an aviation regulatory authority regarding a safety occurrence or compliance matter.",
+  description: "A formal notification filed with an aviation regulatory authority regarding a safety event, IOSA finding, or compliance matter.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    authorityCode: str(),
-    notificationSubject: str(),
+    authorityName: str(),
+    notificationType: str(),
     filedAt: ts(),
     acknowledgementReceived: bool(),
-    referenceNumber: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    acknowledgementRef: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,21 +239,25 @@ export const objOccurrenceReport = defineObject({
   apiName: "OccurrenceReport",
   displayName: "Occurrence Report",
   pluralDisplayName: "Occurrence Reports",
-  description: "A mandatory occurrence report filed under ICAO Annex 13 or equivalent national requirements for aviation occurrences.",
+  description: "A report documenting an aviation occurrence (accident, serious incident, or incident) as defined by ICAO Annex 13.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     occurrenceType: str(),
-    occurrenceSummary: str(),
-    occurredAt: ts(),
+    occurrenceDate: ts(),
     aircraftRegistration: str(),
-    isMandatory: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    locationDescription: str(),
+    casualtyCount: int(),
+    investigationStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,38 +267,33 @@ export const objSafetyBulletin = defineObject({
   apiName: "SafetyBulletin",
   displayName: "Safety Bulletin",
   pluralDisplayName: "Safety Bulletins",
-  description: "An internal or industry safety bulletin disseminated to operational personnel regarding emerging risks or best practices.",
+  description: "An internal or industry-wide safety bulletin issued to disseminate safety information, lessons learned, or urgent safety alerts to all personnel.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     bulletinNumber: str(),
+    bulletinTitle: str(),
     bulletinContent: str(),
     issuedAt: ts(),
+    isUrgent: bool(),
     distributionScope: str(),
-    isAcknowledged: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkHazardReportedIn = defineLink({
-  apiName: "hazardReportedIn",
+export const linkHazardRegisterEntryHasSafetyReport = defineLink({
+  apiName: "hazardRegisterEntryHasSafetyReport",
   one: {
-    object: objSafetyReport,
-    metadata: {
-      apiName: "hazardEntries",
-      displayName: "hazardEntries",
-      pluralDisplayName: "hazardEntries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objHazardRegisterEntry,
     metadata: {
       apiName: "safetyReports",
@@ -244,13 +302,45 @@ export const linkHazardReportedIn = defineLink({
       visibility: "NORMAL",
     },
   },
+  toMany: {
+    object: objSafetyReport,
+    metadata: {
+      apiName: "hazardRegisterEntry",
+      displayName: "hazardRegisterEntry",
+      pluralDisplayName: "hazardRegisterEntry",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIosaFindingTriggered = defineLink({
-  apiName: "iosaFindingTriggered",
+export const linkIosaFindingTriggersRegulatoryNotification = defineLink({
+  apiName: "iosaFindingTriggersRegulatoryNotification",
   one: {
     object: objIosaFinding,
+    metadata: {
+      apiName: "regulatoryNotifications",
+      displayName: "regulatoryNotifications",
+      pluralDisplayName: "regulatoryNotifications",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRegulatoryNotification,
+    metadata: {
+      apiName: "iosaFinding",
+      displayName: "iosaFinding",
+      pluralDisplayName: "iosaFinding",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkOccurrenceReportGeneratesSafetyReport = defineLink({
+  apiName: "occurrenceReportGeneratesSafetyReport",
+  one: {
+    object: objOccurrenceReport,
     metadata: {
       apiName: "safetyReports",
       displayName: "safetyReports",
@@ -261,27 +351,41 @@ export const linkIosaFindingTriggered = defineLink({
   toMany: {
     object: objSafetyReport,
     metadata: {
-      apiName: "iosaFindings",
-      displayName: "iosaFindings",
-      pluralDisplayName: "iosaFindings",
+      apiName: "occurrenceReport",
+      displayName: "occurrenceReport",
+      pluralDisplayName: "occurrenceReport",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkOccurrenceFiledTo = defineLink({
-  apiName: "occurrenceFiledTo",
+export const linkSafetyBulletinReferencesHazardRegisterEntry = defineLink({
+  apiName: "safetyBulletinReferencesHazardRegisterEntry",
   one: {
-    object: objOccurrenceReport,
+    object: objSafetyBulletin,
     metadata: {
-      apiName: "regulatoryNotifications",
-      displayName: "regulatoryNotifications",
-      pluralDisplayName: "regulatoryNotifications",
+      apiName: "hazardRegisterEntries",
+      displayName: "hazardRegisterEntries",
+      pluralDisplayName: "hazardRegisterEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
+    object: objHazardRegisterEntry,
+    metadata: {
+      apiName: "safetyBulletin",
+      displayName: "safetyBulletin",
+      pluralDisplayName: "safetyBulletin",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkRegulatoryNotificationAcknowledgesOccurrenceRepo = defineLink({
+  apiName: "regulatoryNotificationAcknowledgesOccurrenceRepo",
+  one: {
     object: objRegulatoryNotification,
     metadata: {
       apiName: "occurrenceReports",
@@ -290,66 +394,75 @@ export const linkOccurrenceFiledTo = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkBulletinAddresses = defineLink({
-  apiName: "bulletinAddresses",
-  one: {
-    object: objSafetyBulletin,
-    metadata: {
-      apiName: "hazardEntries",
-      displayName: "hazardEntries",
-      pluralDisplayName: "hazardEntries",
-      visibility: "NORMAL",
-    },
-  },
   toMany: {
-    object: objHazardRegisterEntry,
+    object: objOccurrenceReport,
     metadata: {
-      apiName: "safetyBulletins",
-      displayName: "safetyBulletins",
-      pluralDisplayName: "safetyBulletins",
+      apiName: "regulatoryNotification",
+      displayName: "regulatoryNotification",
+      pluralDisplayName: "regulatoryNotification",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkNotificationReferences = defineLink({
-  apiName: "notificationReferences",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "airSmsToRepositoryAnchor",
   one: {
-    object: objRegulatoryNotification,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "iosaFindings",
-      displayName: "iosaFindings",
-      pluralDisplayName: "iosaFindings",
+      apiName: "airSmsGovernedRecords",
+      displayName: "airSmsGovernedRecords",
+      pluralDisplayName: "airSmsGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objIosaFinding,
+    object: objSafetyReport,
     metadata: {
-      apiName: "regulatoryNotifications",
-      displayName: "regulatoryNotifications",
-      pluralDisplayName: "regulatoryNotifications",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "airSmsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "airSmsDomainItems",
+      displayName: "airSmsDomainItems",
+      pluralDisplayName: "airSmsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSafetyReport,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionSubmitSafetyReport = defineCreateObjectAction({
   objectType: objSafetyReport,
   apiName: "submit-safety-report",
   displayName: "Submit Safety Report",
-  description: "Creates a new safety report record and sets the submittedAt timestamp.",
+  description: "Creates a new safety report record, validates required fields, and assigns an initial risk score based on reporter input.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     reportTitle: reqStr(),
     reportBody: reqStr(),
-    submittedAt: reqTs(),
+    reporterId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,13 +475,13 @@ export const actionAssessHazardRisk = defineCreateObjectAction({
   objectType: objHazardRegisterEntry,
   apiName: "assess-hazard-risk",
   displayName: "Assess Hazard Risk",
-  description: "Recalculates the riskScore and updates lastAssessedAt for a hazard register entry.",
+  description: "Updates the likelihood and severity scores on a hazard register entry and recomputes the composite risk level.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    hazardCode: reqStr(),
     hazardDescription: reqStr(),
-    riskScore: reqDbl(),
+    hazardCategory: reqStr(),
+    likelihood: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,12 +494,12 @@ export const actionCloseIosaFinding = defineCreateObjectAction({
   objectType: objIosaFinding,
   apiName: "close-iosa-finding",
   displayName: "Close IOSA Finding",
-  description: "Marks an IOSA finding as closed after corrective action verification.",
+  description: "Marks an IOSA finding as closed, records the closure timestamp, and requires verification evidence.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     findingCode: reqStr(),
-    findingDetail: reqStr(),
+    findingDescription: reqStr(),
     auditDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -400,13 +513,32 @@ export const actionFileRegulatoryNotification = defineCreateObjectAction({
   objectType: objRegulatoryNotification,
   apiName: "file-regulatory-notification",
   displayName: "File Regulatory Notification",
-  description: "Creates a new regulatory notification and records the filing timestamp.",
+  description: "Creates a new regulatory notification linked to an IOSA finding or occurrence report and records the filing timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    authorityCode: reqStr(),
-    notificationSubject: reqStr(),
+    authorityName: reqStr(),
+    notificationType: reqStr(),
     filedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSubmitSafetyReport2 = defineCreateObjectAction({
+  objectType: objSafetyReport,
+  apiName: "submit-safety-report-2",
+  displayName: "Submit Safety Report",
+  description: "Creates a new safety report record, validates required fields, and assigns an initial risk score based on reporter input.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reportTitle: reqStr(),
+    reportBody: reqStr(),
+    reporterId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +551,13 @@ export const actionAcknowledgeSafetyBulletin = defineCreateObjectAction({
   objectType: objSafetyBulletin,
   apiName: "acknowledge-safety-bulletin",
   displayName: "Acknowledge Safety Bulletin",
-  description: "Records personnel acknowledgement of a safety bulletin distribution.",
+  description: "Records that a personnel member has acknowledged receipt of an urgent safety bulletin.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     bulletinNumber: reqStr(),
+    bulletinTitle: reqStr(),
     bulletinContent: reqStr(),
-    issuedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

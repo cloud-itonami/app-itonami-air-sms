@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assessHazardRisk {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,8 +47,8 @@ export namespace assessHazardRisk {
       nullable: false;
       type: 'string';
     };
-    hazardCode: {
-      displayName: 'HazardCode';
+    hazardCategory: {
+      displayName: 'HazardCategory';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,23 +59,41 @@ export namespace assessHazardRisk {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     lastAssessedAt: {
       displayName: 'LastAssessedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    riskScore: {
-      displayName: 'RiskScore';
+    likelihood: {
+      displayName: 'Likelihood';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    riskLevel: {
+      displayName: 'RiskLevel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    severity: {
+      displayName: 'Severity';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +110,11 @@ export namespace assessHazardRisk {
   };
 
   /**
-   * Recalculates the riskScore and updates lastAssessedAt for a hazard register entry.
+   * Updates the likelihood and severity scores on a hazard register entry and recomputes the composite risk level.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +125,21 @@ export namespace assessHazardRisk {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hazardCode: ActionParam.PrimitiveType<'string'>;
+    readonly hazardCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly hazardDescription: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly lastAssessedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly riskScore: ActionParam.PrimitiveType<'double'>;
+    readonly likelihood: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly riskLevel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severity?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace assessHazardRisk {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculates the riskScore and updates lastAssessedAt for a hazard register entry.
+     * Updates the likelihood and severity scores on a hazard register entry and recomputes the composite risk level.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assessHazardRisk.Params,
@@ -132,29 +164,33 @@ export namespace assessHazardRisk {
 }
 
 /**
- * Recalculates the riskScore and updates lastAssessedAt for a hazard register entry.
+ * Updates the likelihood and severity scores on a hazard register entry and recomputes the composite risk level.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} hazardCode
+ * @param {ActionParam.PrimitiveType<"string">} hazardCategory
  * @param {ActionParam.PrimitiveType<"string">} hazardDescription
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastAssessedAt]
- * @param {ActionParam.PrimitiveType<"double">} riskScore
+ * @param {ActionParam.PrimitiveType<"integer">} likelihood
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [riskLevel]
+ * @param {ActionParam.PrimitiveType<"integer">} [severity]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assessHazardRisk extends ActionDefinition<assessHazardRisk.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assessHazardRisk';
-    description: 'Recalculates the riskScore and updates lastAssessedAt for a hazard register entry.';
+    description: 'Updates the likelihood and severity scores on a hazard register entry and recomputes the composite risk level.';
     displayName: 'Assess Hazard Risk';
     modifiedEntities: {
       HazardRegisterEntry: {

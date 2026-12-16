@@ -19,19 +19,23 @@ export namespace SafetyBulletin {
   export type PropertyKeys =
     | 'bulletinContent'
     | 'bulletinNumber'
+    | 'bulletinTitle'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'distributionScope'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAcknowledged'
     | 'issuedAt'
+    | 'isUrgent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hazardEntries: HazardRegisterEntry.ObjectSet;
+    readonly hazardRegisterEntries: HazardRegisterEntry.ObjectSet;
   }
 
   export interface Props {
@@ -47,6 +51,18 @@ export namespace SafetyBulletin {
      *   display name: 'BulletinNumber'
      */
     readonly bulletinNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BulletinTitle'
+     */
+    readonly bulletinTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +102,27 @@ export namespace SafetyBulletin {
     /**
      *   property status: active
      *
-     *   display name: 'IsAcknowledged'
-     */
-    readonly isAcknowledged: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IssuedAt'
      */
     readonly issuedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsUrgent'
+     */
+    readonly isUrgent: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface SafetyBulletin extends $ObjectTypeDefinition {
     strictProps: SafetyBulletin.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SafetyBulletin';
-    description: 'An internal or industry safety bulletin disseminated to operational personnel regarding emerging risks or best practices.';
+    description: 'An internal or industry-wide safety bulletin issued to disseminate safety information, lessons learned, or urgent safety alerts to all personnel.';
     displayName: 'Safety Bulletin';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface SafetyBulletin extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hazardEntries: $ObjectMetadata.Link<HazardRegisterEntry, true>;
+      hazardRegisterEntries: $ObjectMetadata.Link<HazardRegisterEntry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,6 +198,18 @@ export interface SafetyBulletin extends $ObjectTypeDefinition {
        *   display name: 'BulletinNumber'
        */
       bulletinNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BulletinTitle'
+       */
+      bulletinTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +249,27 @@ export interface SafetyBulletin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAcknowledged'
-       */
-      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IssuedAt'
        */
       issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsUrgent'
+       */
+      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
